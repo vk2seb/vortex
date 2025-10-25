@@ -89,8 +89,8 @@ CFLAGS += -DXLEN_$(XLEN)
 CFLAGS += $(CONFIGS)
 CFLAGS += $(RTL_INCLUDE)
 
-# Disable DPI for synthesis (not synthesizable)
-CFLAGS += -DFPU_DPI_DISABLE
+# Disable FPU completely for simplified ECP5 design
+CFLAGS += -DEXT_F_DISABLE -DEXT_D_DISABLE
 
 # Build targets
 all: clean synth
@@ -101,7 +101,7 @@ $(BUILD_DIR)/sources.txt:
 
 sv2v: $(BUILD_DIR)/project.v
 $(BUILD_DIR)/project.v: gen-sources
-	cd $(BUILD_DIR); $(SCRIPT_DIR)/sv2v.sh -t$(TOP_LEVEL_ENTITY) -DNDEBUG -DSYNTHESIS -DYOSYS -DXLEN_$(XLEN) -DFPU_DPI_DISABLE -Isrc -oproject.v
+	cd $(BUILD_DIR); $(SCRIPT_DIR)/sv2v.sh -t$(TOP_LEVEL_ENTITY) -DNDEBUG -DSYNTHESIS -DYOSYS -DXLEN_$(XLEN) -DEXT_F_DISABLE -DEXT_D_DISABLE -Isrc -oproject.v
 
 synth: $(BUILD_DIR)/synth.json
 $(BUILD_DIR)/synth.json: $(BUILD_DIR)/project.v

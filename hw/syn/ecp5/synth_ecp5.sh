@@ -116,22 +116,12 @@ echo ""
         echo "read_verilog -defer -nolatches $macro_args $inc_args -sv $source"
     fi
 
-    # elaborate design
-    echo "hierarchy -top $top_level"
-    echo "hierarchy -check"
-
     # High-level synthesis
-    echo "proc"
-    echo "flatten"
-    echo "tribuf -logic"
-    echo "deminout"
+    echo "proc ; splitnets"
 
     # Technology mapping optimizations
-    echo "synth_ecp5 -top $top_level -json synth.json -abc9"
+    echo "synth_ecp5 -top $top_level -json synth.json"
 
-    # Generate statistics
-    echo "stat"
-    echo "check"
 } > synth_ecp5.ys
 
 echo "Running Yosys synthesis..."
